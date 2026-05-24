@@ -2,7 +2,7 @@
 # Автопуш данных FutOI в GitHub
 
 DATA_REPO="/root/futoi-data"
-GITHUB_URL="https://GITHUB_TOKEN_PLACEHOLDER@github.com/ArchakovBullet/futoi-data.git"
+GITHUB_URL="https://$(GITHUB_TOKEN)@github.com/ArchakovBullet/futoi-data.git"
 
 cd "$DATA_REPO"
 
