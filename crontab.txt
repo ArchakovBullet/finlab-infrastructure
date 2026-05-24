@@ -2,7 +2,7 @@
 0 0 * * * cd /root/finlab && /root/finlab/venv/bin/python /root/finlab/FinLabPy/Utils/cleanup_logs.py --days 7 >> /root/finlab/logs/cleanup_cron.log 2>&1
 
 # Сбор FutOI каждый час в рабочие дни (07:00-20:00 UTC = 10:00-23:00 МСК)
-0 7-20 * * 1-5 PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/futoi_collector.py >> /root/finlab/logs/futoi_collect_cron.log 2>&1
+0 7-20 * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/futoi_collector.py >> /root/finlab/logs/futoi_collect_cron.log 2>&1
 
 # Агрегация дневных FutOI в 20:00 МСК (17:00 UTC)
 0 17 * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/futoi_daily_aggregator.py >> /root/finlab/logs/futoi_aggregate_cron.log 2>&1
@@ -20,7 +20,7 @@
 10 18 * * * cd /root/finlab/data/hi2 && cp ../hi2_daily.parquet . && git add *.parquet && git commit -m "Daily update $(date +\%Y-\%m-\%d)" && git push
 
 # Сбор Super Candles каждый час в рабочие дни (07:00-20:00 UTC)
-0 7-20 * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/supercandles_collector.py >> /root/finlab/logs/supercandles_collect_cron.log 2>&1 >> /root/finlab/logs/supercandles_collect_cron.log 2>&1
+0 7-20 * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/supercandles_collector.py >> /root/finlab/logs/supercandles_collect_cron.log 2>&1
 
 # Агрегация Super Candles в 20:00 МСК (17:00 UTC)
 5 17 * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/supercandles_daily_aggregator.py >> /root/finlab/logs/supercandles_aggregate_cron.log 2>&1
@@ -41,7 +41,7 @@
 20 18 * * * cd /root/finlab/data/funding && git add funding.parquet && git commit -m "Daily update $(date +\%Y-\%m-\%d)" && git push
 
 # Сбор свечей каждый час в рабочие дни (07:00-20:00 UTC)
-0 7-20 * * 1-5 PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/candles_collector.py >> /root/finlab/logs/candles_collect_cron.log 2>&1
+0 7-20 * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/candles_collector.py >> /root/finlab/logs/candles_collect_cron.log 2>&1
 
 # Пуш свечей в GitHub в 21:00 МСК (18:00 UTC)
 0 18 * * * /root/finlab/scripts/push_candles_data.sh >> /root/finlab/logs/push_candles_cron.log 2>&1
