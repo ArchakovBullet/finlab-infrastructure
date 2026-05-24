@@ -20,7 +20,7 @@
 10 18 * * * cd /root/finlab/data/hi2 && cp ../hi2_daily.parquet . && git add *.parquet && git commit -m "Daily update $(date +\%Y-\%m-\%d)" && git push
 
 # Сбор Super Candles каждый час в рабочие дни (07:00-20:00 UTC)
-0 7-20 * * 1-5 PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/supercandles_collector.py >> /root/finlab/logs/supercandles_collect_cron.log 2>&1
+0 7-20 * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/supercandles_collector.py >> /root/finlab/logs/supercandles_collect_cron.log 2>&1 >> /root/finlab/logs/supercandles_collect_cron.log 2>&1
 
 # Агрегация Super Candles в 20:00 МСК (17:00 UTC)
 5 17 * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/supercandles_daily_aggregator.py >> /root/finlab/logs/supercandles_aggregate_cron.log 2>&1
@@ -57,3 +57,4 @@
 
 # Проверка здоровья сборщиков каждые 30 минут
 */30 * * * * PYTHONPATH=/root/finlab/FinLabPy /root/finlab/venv/bin/python /root/finlab/FinLabPy/DataCollectors/check_collectors_health.py >> /root/finlab/logs/collectors_health_cron.log 2>&1
+0 * * * * /root/finlab/scripts/validate_crontab.sh
